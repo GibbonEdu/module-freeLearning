@@ -1,9 +1,22 @@
 CHANGELOG
 =========
+v5.29.24
+-------
+Updated unread comment actions to post directly to the process script
+Fixed the staff course list so it uses the browse action
+
+v5.29.23
+-------
+Fixed sort by Student column in Manage Enrolment
+
+v5.29.22
+-------
+Fixed Behaviour link broken in last version
+
 v5.29.21
 -------
-Fixed process scripts so a direct link cannot run them
-Fixed the staff course list so it uses the browse action
+Added validation to student comment to fix character encoding issue
+Added link to from Approval to Markbook as "Related Reports" 
 
 v5.29.20
 -------

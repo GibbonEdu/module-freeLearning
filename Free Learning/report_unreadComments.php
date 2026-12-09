@@ -62,4 +62,5 @@ if (isActionAccessible($guid, $connection2, '/modules/Free Learning/report_unrea
      
      
          echo $table->render($notifications);
+
 }
