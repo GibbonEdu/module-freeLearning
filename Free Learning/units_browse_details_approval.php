@@ -305,18 +305,20 @@ if (isActionAccessible($guid, $connection2, '/modules/Free Learning/units_browse
             $in = ($collaborator['inCount'] > 0 && isActionAccessible($guid, $connection2, "/modules/Individual Needs/in_view.php")) ? Format::tag(__('Individual Needs'), 'message mr-2 mt-2') : '';
             $gender = ($genderOnFeedback == "Y") ? Format::tag(Format::genderName($collaborator['gender']), 'dull mr-2 mt-2') : "";
             $dateStart = ($bigDataSchool == "Y" && !empty($collaborator['dateStart'])) ? Format::tag(__m("Joined {dateStart}", ["dateStart" => Format::date($collaborator['dateStart'])]), 'dull mr-2 mt-2') : "";
+            $username = ($bigDataSchool == "Y") ? Format::tag($collaborator['username'], 'dull mr-2 mt-2') : "";
             $url = Url::fromModuleRoute('Free Learning', 'units_browse')->withQueryParams(["gibbonDepartmentID" => (!empty($values['course']) ? $values['course'] : substr($values['gibbonDepartmentIDList'] ?? '', 0, 4)), "difficulty" => "", "name" => "", "view" => "", "sidebar" => "false", "gibbonPersonID" => $collaborator['gibbonPersonID']]);
-            $col->addContent("<a target='_blank' href='".$url."'>".Format::name('', $collaborator['preferredName'], $collaborator['surname'], 'Student', false)."</a><br/>".$gender.$dateStart.$in)->wrap('<div class="ml-2 w-full text-left text-sm text-gray-900">', '</div>');
+            $col->addContent("<a target='_blank' href='".$url."'>".Format::name('', $collaborator['preferredName'], $collaborator['surname'], 'Student', false)."</a><br/>".$gender.$dateStart.$in.$username)->wrap('<div class="ml-2 mb-4 w-full text-left text-sm text-gray-900">', '</div>');
         }
     } else {
         $in = ($values['inCount'] > 0 && isActionAccessible($guid, $connection2, "/modules/Individual Needs/in_view.php")) ? Format::tag(__('Individual Needs'), 'message mr-2 mt-2') : '';
         $gender = ($genderOnFeedback == "Y") ? Format::tag(Format::genderName($values['gender']), 'dull mr-2 mt-2') : "";
         $dateStart = ($bigDataSchool == "Y" && !empty($values['dateStart'])) ? Format::tag(__m("Joined {dateStart}", ["dateStart" => Format::date($values['dateStart'])]), 'dull mr-2 mt-2') : "";
+        $username = ($bigDataSchool == "Y") ? Format::tag($values['username'], 'dull mr-2 mt-2') : "";
         $row = $form->addRow();
             $row->addLabel('student', __('Student'));
             $col = $row->addColumn()->setClass('flex-1 flex flex-col items-stretch');
             $url = Url::fromModuleRoute('Free Learning', 'units_browse')->withQueryParams(["gibbonDepartmentID" => (!empty($values['course']) ? $values['course'] : substr($values['gibbonDepartmentIDList'] ?? '', 0, 4)), "difficulty" => "", "name" => "", "view" => "", "sidebar" => "false", "gibbonPersonID" => $values['gibbonPersonID']]);
-            $col->addContent("<a target='_blank' href='".$url."'>".Format::name('', $values['preferredName'], $values['surname'], 'Student', false)."</a><br/>".$gender.$dateStart.$in)->wrap('<div class="ml-2 w-full text-left text-sm text-gray-900">', '</div>');
+            $col->addContent("<a target='_blank' href='".$url."'>".Format::name('', $values['preferredName'], $values['surname'], 'Student', false)."</a><br/>".$gender.$dateStart.$in.$username)->wrap('<div class="ml-2 w-full text-left text-sm text-gray-900">', '</div>');
     }
 
     $submissionLink = $values['evidenceType'] == 'Link'
