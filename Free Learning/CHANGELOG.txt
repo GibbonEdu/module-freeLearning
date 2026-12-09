@@ -1,5 +1,11 @@
 CHANGELOG
 =========
+
+v5.29.24
+-------
+Updated unread comment actions to post directly to the process script
+Fixed the staff course list so it uses the browse action
+
 v5.29.23
 -------
 Fixed sort by Student column in Manage Enrolment
